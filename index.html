@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexa - Outdoor Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen">
+
+    <header class="bg-emerald-600 text-white p-6 shadow-xl mb-12">
+        <div class="container mx-auto">
+            <h1 class="text-3xl font-black tracking-tight uppercase">Alexa</h1>
+            <p class="text-emerald-100 text-[10px] font-bold uppercase tracking-widest mt-1">Starlight Apex Systems</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pb-12">
+        <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            
+            <div id="weather-sync-card" class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:border-emerald-400 hover:shadow-2xl transition-all cursor-pointer group relative overflow-hidden">
+                <div class="bg-emerald-100 text-emerald-600 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🌤️</div>
+                <h3 class="text-xl font-bold mb-1">Weather Sync</h3>
+                <div id="weather-mini-display" class="text-slate-500 text-sm font-medium">Monitor local skies.</div>
+            </div>
+
+            <div id="sports-sync-card" class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:border-blue-400 hover:shadow-2xl transition-all cursor-pointer group relative overflow-hidden">
+                <div class="bg-blue-100 text-blue-600 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">⚽</div>
+                <h3 class="text-xl font-bold mb-1">Sports Tracker</h3>
+                <div id="sports-mini-display" class="text-slate-500 text-sm font-medium">Club data retrieval.</div>
+            </div>
+
+            <div id="news-sync-card" class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:border-orange-400 hover:shadow-2xl transition-all cursor-pointer group relative overflow-hidden">
+                <div class="bg-orange-100 text-orange-600 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">📰</div>
+                <h3 class="text-xl font-bold mb-1">News Briefing</h3>
+                <div id="news-mini-display" class="text-slate-500 text-sm font-medium">Daily top headlines.</div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="alexa-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] p-10 shadow-2xl relative border border-white/20">
+            <button id="close-modal-btn" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900 text-2xl">✕</button>
+            
+            <div id="step-1" class="animate-fadeIn">
+                <h2 class="text-3xl font-black text-slate-800 mb-2">Identify.</h2>
+                <p class="text-slate-500 mb-6">Enter your name to begin.</p>
+                <input type="text" id="user-name-input" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl mb-6 outline-none focus:border-emerald-500 font-medium" placeholder="Ex: John Doe">
+                <button id="next-to-step-2" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-xl">Proceed</button>
+            </div>
+            
+            <div id="step-2" class="hidden animate-fadeIn">
+                <h2 id="personalized-greeting" class="text-2xl font-black text-slate-800 mb-2"></h2>
+                <p id="step-2-instruction" class="text-slate-500 mb-6 text-sm"></p>
+                
+                <div id="location-field-wrapper">
+                    <input type="text" id="location-input" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl mb-6 outline-none focus:border-emerald-500 font-medium" placeholder="Searching...">
+                </div>
+
+                <div id="category-selector-wrapper" class="hidden mb-6">
+                    <select id="news-category" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none focus:border-orange-500 font-bold">
+                        <option value="general">🌍 General</option>
+                        <option value="technology">💻 Technology</option>
+                        <option value="business">📈 Business</option>
+                        <option value="science">🧬 Science</option>
+                        <option value="sports">⚽ Sports</option>
+                    </select>
+                </div>
+
+                <button id="get-advice-btn" data-mode="" class="w-full bg-emerald-600 text-white py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-emerald-700 transition-all shadow-xl">Sync Now</button>
+            </div>
+
+            <div id="step-3" class="hidden animate-fadeIn">
+                <div id="weather-results" class="min-h-[200px] flex flex-col justify-center"></div>
+                <button id="finish-btn" class="mt-8 w-full bg-slate-100 text-slate-900 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-slate-200 transition-all">Finish</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
